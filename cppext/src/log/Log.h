@@ -3,10 +3,49 @@
 #include <filesystem>
 #include <spdlog/spdlog.h>
 
-#define LOGD SPDLOG_DEBUG
-#define LOGI SPDLOG_INFO
-#define LOGW SPDLOG_WARN
-#define LOGE SPDLOG_ERROR
+#ifndef SPDLOG_NO_SOURCE_LOC
+#	define LOGGER_CALL(logger, level, ...) \
+		(logger)->log(spdlog::source_loc{ __FILE__, __LINE__, SPDLOG_FUNCTION }, level, __VA_ARGS__)
+#else
+#	define LOGGER_CALL(logger, level, ...) \
+		(logger)->log(spdlog::source_loc{}, level, __VA_ARGS__)
+#endif
+
+#if SPDLOG_ACTIVE_LEVEL <= SPDLOG_LEVEL_TRACE
+#	define LOGT(...) LOGGER_CALL(spdlog::default_logger_raw(), spdlog::level::trace, __VA_ARGS__)
+#else
+#	define LOGT(...) (void)0
+#endif
+
+#if SPDLOG_ACTIVE_LEVEL <= SPDLOG_LEVEL_DEBUG
+#	define LOGD(...) LOGGER_CALL(spdlog::default_logger_raw(), spdlog::level::debug, __VA_ARGS__)
+#else
+#	define LOGD(...) (void)0
+#endif
+
+#if SPDLOG_ACTIVE_LEVEL <= SPDLOG_LEVEL_INFO
+#	define LOGI(...) LOGGER_CALL(spdlog::default_logger_raw(), spdlog::level::info, __VA_ARGS__)
+#else
+#	define LOGI(...) (void)0
+#endif
+
+#if SPDLOG_ACTIVE_LEVEL <= SPDLOG_LEVEL_WARN
+#	define LOGW(...) LOGGER_CALL(spdlog::default_logger_raw(), spdlog::level::warn, __VA_ARGS__)
+#else
+#	define LOGW(...) (void)0
+#endif
+
+#if SPDLOG_ACTIVE_LEVEL <= SPDLOG_LEVEL_ERROR
+#	define LOGE(...) LOGGER_CALL(spdlog::default_logger_raw(), spdlog::level::error, __VA_ARGS__)
+#else
+#	define LOGE(...) (void)0
+#endif
+
+#if SPDLOG_ACTIVE_LEVEL <= SPDLOG_LEVEL_CRITICAL
+#	define LOGC(...) LOGGER_CALL(spdlog::default_logger_raw(), spdlog::level::critical, __VA_ARGS__)
+#else
+#	define LOGC(...) (void)0
+#endif
 
 class Log {
 public:
