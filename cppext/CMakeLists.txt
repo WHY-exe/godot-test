@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 project(game-ext VERSION 1.0.0)
+include(cmake/CompilerOptions.cmake)
 configure_file(
     ${PROJECT_SOURCE_DIR}/version.h.in
     ${CMAKE_CURRENT_BINARY_DIR}/version.h
@@ -18,8 +19,6 @@ file(GLOB_RECURSE SRC
 )
 
 add_library(${PROJECT_NAME} SHARED ${SRC} )
-
-include(cmake/CompilerOptions.cmake)
 AddBuildOptions(${PROJECT_NAME})
 
 target_link_libraries(${PROJECT_NAME} 
