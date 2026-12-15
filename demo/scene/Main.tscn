@@ -1,6 +1,6 @@
-[gd_scene load_steps=8 format=3 uid="uid://bdhhbg0q6k1lr"]
+[gd_scene format=3 uid="uid://bdhhbg0q6k1lr"]
 
-[ext_resource type="Script" uid="uid://5iy2g764daws" path="res://script/Main.gd" id="1_h6nst"]
+[ext_resource type="Script" uid="uid://4726tsxbt7g8" path="res://script/Main.gd" id="1_h6nst"]
 [ext_resource type="PackedScene" uid="uid://ov37y26yd68v" path="res://scene/Player.tscn" id="1_nbc6x"]
 [ext_resource type="PackedScene" uid="uid://dxv2ea2xorlqa" path="res://scene/Mob.tscn" id="2_hr7lf"]
 [ext_resource type="AudioStream" uid="uid://duiontb37l7w1" path="res://art/House In a Forest Loop.ogg" id="3_mnmej"]
@@ -9,46 +9,46 @@
 
 [sub_resource type="Curve2D" id="Curve2D_2n6rp"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -2, -1, 0, 0, 0, 0, -2, -1, 0, 0, 0, 0, 478, -1, 0, 0, 0, 0, 479, 899, 0, 0, 0, 0, -2, 899, 0, 0, 0, 0, -2, -1)
+"points": PackedVector2Array(0, 0, 0, 0, 3, -1, 0, 0, 0, 0, 478, -1, 0, 0, 0, 0, 479, 899, 0, 0, 0, 0, -2, 899, 0, 0, 0, 0, -2, -1)
 }
-point_count = 6
+point_count = 5
 
-[node name="Main" type="Node"]
+[node name="Main" type="Node" unique_id=560958731]
 script = ExtResource("1_h6nst")
 mob_scene = ExtResource("2_hr7lf")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1808615715]
 offset_right = 480.0
 offset_bottom = 900.0
 color = Color(0.27710953, 0.69157845, 0.7234256, 1)
 
-[node name="MobTimer" type="Timer" parent="."]
+[node name="MobTimer" type="Timer" parent="." unique_id=1809698544]
 
-[node name="ScoreTimer" type="Timer" parent="."]
+[node name="ScoreTimer" type="Timer" parent="." unique_id=1442684630]
 wait_time = 2.0
 
-[node name="StartTimer" type="Timer" parent="."]
+[node name="StartTimer" type="Timer" parent="." unique_id=1198422703]
 one_shot = true
 
-[node name="DeathMusic" type="AudioStreamPlayer" parent="."]
+[node name="DeathMusic" type="AudioStreamPlayer" parent="." unique_id=2031482463]
 stream = ExtResource("3_o6q0f")
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=998361491]
 stream = ExtResource("3_mnmej")
 
-[node name="StartPosition" type="Marker2D" parent="."]
+[node name="StartPosition" type="Marker2D" parent="." unique_id=1856046223]
 position = Vector2(240, 450)
 
-[node name="MobPath" type="Path2D" parent="."]
+[node name="MobPath" type="Path2D" parent="." unique_id=1043343749]
 position = Vector2(2, 1)
 curve = SubResource("Curve2D_2n6rp")
 
-[node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath"]
-position = Vector2(-2.0860596, -1)
+[node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath" unique_id=490433690]
+position = Vector2(3, -1)
 
-[node name="Hud" parent="." instance=ExtResource("4_yiwpq")]
+[node name="Hud" parent="." unique_id=1701492528 instance=ExtResource("4_yiwpq")]
 
-[node name="Player" parent="." instance=ExtResource("1_nbc6x")]
+[node name="Player" parent="." unique_id=1254828237 instance=ExtResource("1_nbc6x")]
 
 [connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
 [connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]

@@ -8,6 +8,7 @@
       "binaryDir": "${sourceDir}/cppext/out/build/${presetName}",
       "installDir": "${sourceDir}/demo/ext",
       "cacheVariables": {
+        "GODOTCPP_API_VERSION": "4.8",
         "CMAKE_EXPORT_COMPILE_COMMANDS": true
       }
     },

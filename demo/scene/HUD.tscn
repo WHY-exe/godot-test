@@ -1,12 +1,12 @@
-[gd_scene load_steps=3 format=3 uid="uid://bqjaqyk25kxkl"]
+[gd_scene format=3 uid="uid://bqjaqyk25kxkl"]
 
-[ext_resource type="Script" uid="uid://upu34u7jxgqd" path="res://script/hud.gd" id="1_2jmdi"]
+[ext_resource type="Script" uid="uid://t27ob3c2qhsx" path="res://script/hud.gd" id="1_2jmdi"]
 [ext_resource type="FontFile" uid="uid://d0eqtxmkryv08" path="res://fonts/Xolonium-Regular.ttf" id="1_8iwbp"]
 
-[node name="Hud" type="CanvasLayer"]
+[node name="Hud" type="CanvasLayer" unique_id=1031379428]
 script = ExtResource("1_2jmdi")
 
-[node name="ScoreLabel" type="Label" parent="."]
+[node name="ScoreLabel" type="Label" parent="." unique_id=85197213]
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 78.0
@@ -16,7 +16,8 @@ theme_override_font_sizes/font_size = 64
 text = "0"
 horizontal_alignment = 1
 
-[node name="Message" type="Label" parent="."]
+[node name="Message" type="Label" parent="." unique_id=542218972]
+propagate_maximum_size = true
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -34,7 +35,7 @@ text = "Doge the Creeps !"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="StartButton" type="Button" parent="."]
+[node name="StartButton" type="Button" parent="." unique_id=1716999802]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -50,7 +51,7 @@ theme_override_fonts/font = ExtResource("1_8iwbp")
 theme_override_font_sizes/font_size = 24
 text = "START"
 
-[node name="MessageTimer" type="Timer" parent="."]
+[node name="MessageTimer" type="Timer" parent="." unique_id=960849500]
 wait_time = 2.0
 one_shot = true
 

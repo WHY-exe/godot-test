@@ -22,7 +22,7 @@ TestCharacter2D::TestCharacter2D() :
 		_test_node_path(),
 		_player_img(nullptr),
 		_speed(400.0),
-		_angular_speed(Math_PI) {
+		_angular_speed(Math::PI) {
 	// UtilityFunctions::print("inside TestCharacter2D constructor");
 }
 

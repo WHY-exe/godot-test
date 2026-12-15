@@ -28,11 +28,6 @@ set(PRJ_BIN_DIR "${PROJECT_SOURCE_DIR}/Demo/ext")
 # else()
 #     set(PRJ_COMPILE_FLAGS "${PRJ_COMPILE_FLAGS} -fno-exceptions")
 # endif()
-include(cmake/UtilityTargets.cmake)
-
-string(TOLOWER "${CMAKE_SYSTEM_NAME}" SYSTEM_NAME)
-string(TOLOWER "${CMAKE_BUILD_TYPE}" BUILD_TYPE)
-
 
 file(GLOB_RECURSE SRC
     "${PROJECT_SOURCE_DIR}/src/*.h" 
@@ -68,6 +63,10 @@ target_include_directories(${PROJECT_NAME}
 
 set_property(TARGET ${PROJECT_NAME} APPEND_STRING PROPERTY COMPILE_FLAGS ${PRJ_COMPILE_FLAGS})
 
+include(cmake/SymbolUtilities.cmake)
+
+# string(TOLOWER "${CMAKE_SYSTEM_NAME}" SYSTEM_NAME)
+# string(TOLOWER "${CMAKE_BUILD_TYPE}" BUILD_TYPE)
 # set(OUTPUT_NAME "${PROJECT_NAME}.${SYSTEM_NAME}.${BUILD_TYPE}.${ARCH}")
 # set_target_properties(${PROJECT_NAME} 
 #     PROPERTIES
@@ -75,8 +74,4 @@ set_property(TARGET ${PROJECT_NAME} APPEND_STRING PROPERTY COMPILE_FLAGS ${PRJ_C
 #         OUTPUT_NAME    ${OUTPUT_NAME}
 # )
 
-install(TARGETS ${PROJECT_NAME}    
-    LIBRARY DESTINATION ${INSTALL_DIR_NO_PREFIX}
-    ARCHIVE DESTINATION ${INSTALL_DIR_NO_PREFIX}
-    RUNTIME DESTINATION ${INSTALL_DIR_NO_PREFIX}
-)
+AddSymbolUtilities(${PROJECT_NAME})

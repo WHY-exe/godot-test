@@ -6,9 +6,7 @@ if "%1"=="--debug" (
 )
 
 cmake --preset win64-%BUILD_TYPE%
-cmake --build --preset win64-%BUILD_TYPE% --target --install
-cmake --build --preset win64-%BUILD_TYPE% --target DumpSymForBreakpad
+cmake --build --preset win64-%BUILD_TYPE% --target install >nul
 
 cmake --preset win32-%BUILD_TYPE%
-cmake --build --preset win32-%BUILD_TYPE% --target --install
-cmake --build --preset win32-%BUILD_TYPE% --target DumpSymForBreakpad
+cmake --build --preset win32-%BUILD_TYPE% --target install >nul
