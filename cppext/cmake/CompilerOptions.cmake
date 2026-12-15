@@ -24,10 +24,9 @@ endif()
 # Add options specific to an extension target. Keeping these target-local
 # prevents warning policy and Android linker options from leaking into the
 # vendored dependencies.
-function(godotcpp_target_options TARGET_NAME)
+function(AddBuildOptions TARGET_NAME)
     if(NOT TARGET "${TARGET_NAME}")
-        message(FATAL_ERROR
-            "godotcpp_target_options: target '${TARGET_NAME}' does not exist")
+        message(FATAL_ERROR "AddBuildOptions: target '${TARGET_NAME}' does not exist")
     endif()
 
     if(MSVC)
