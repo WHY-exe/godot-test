@@ -36,7 +36,7 @@
 #endif
 
 #if SPDLOG_ACTIVE_LEVEL <= SPDLOG_LEVEL_ERROR
-#	define LOGE(...) LOGGER_CALL(spdlog::default_logger_raw(), spdlog::level::error, __VA_ARGS__)
+#	define LOGE(...) LOGGER_CALL(spdlog::default_logger_raw(), spdlog::level::err, __VA_ARGS__)
 #else
 #	define LOGE(...) (void)0
 #endif

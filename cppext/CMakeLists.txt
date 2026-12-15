@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 project(game-ext VERSION 1.0.0)
+include(cmake/CompilerOptions.cmake)
 configure_file(
     ${PROJECT_SOURCE_DIR}/version.h.in
     ${CMAKE_CURRENT_BINARY_DIR}/version.h
@@ -21,14 +22,6 @@ endif()
 
 add_subdirectory(vendor)
 
-set(PRJ_BIN_DIR "${PROJECT_SOURCE_DIR}/Demo/ext")
-# disable exception
-# if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
-#     set(PRJ_COMPILE_FLAGS "${PRJ_COMPILE_FLAGS} -D_HAS_EXCEPTIONS=0")
-# else()
-#     set(PRJ_COMPILE_FLAGS "${PRJ_COMPILE_FLAGS} -fno-exceptions")
-# endif()
-
 file(GLOB_RECURSE SRC
     "${PROJECT_SOURCE_DIR}/src/*.h" 
     "${PROJECT_SOURCE_DIR}/src/*.hpp"
@@ -36,18 +29,8 @@ file(GLOB_RECURSE SRC
     "${PROJECT_SOURCE_DIR}/src/*.cpp"
 )
 
-set(PRJ_COMPILE_FLAGS)
-if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
-    set(PRJ_COMPILE_FLAGS "/utf-8") # /GF /MP
-# else()  # GCC/Clang
-# 	if(CMAKE_BUILD_TYPE MATCHES Debug)
-# 		set(PRJ_COMPILE_FLAGS "${PRJ_COMPILE_FLAGS} -fno-omit-frame-pointer -O0 -g")
-# 	else()
-# 		set(PRJ_COMPILE_FLAGS "${PRJ_COMPILE_FLAGS} -O3")
-# 	endif(CMAKE_BUILD_TYPE MATCHES Debug)
-endif()
-
 add_library(${PROJECT_NAME} SHARED ${SRC} )
+godotcpp_target_options(${PROJECT_NAME})
 target_link_libraries(${PROJECT_NAME} 
 	PRIVATE 
 	godot::cpp
@@ -60,8 +43,6 @@ target_include_directories(${PROJECT_NAME}
     ${PROJECT_SOURCE_DIR}/src
     ${CMAKE_CURRENT_BINARY_DIR}
 )
-
-set_property(TARGET ${PROJECT_NAME} APPEND_STRING PROPERTY COMPILE_FLAGS ${PRJ_COMPILE_FLAGS})
 
 include(cmake/SymbolUtilities.cmake)
 
